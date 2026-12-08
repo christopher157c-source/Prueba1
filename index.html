@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Del Valle — Panadería y Pastelería Artesanal | Huacho & Andahuasi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Pacifico&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #FAF5EE;
+      --bg-paper: #F2E9DC;
+      --surface-white: #FFFFFF;
+      --brand-burgundy: #962226;
+      --brand-deep: #2B1314;
+      --accent-gold: #C88428;
+      --ink-muted: rgba(43, 19, 20, 0.72);
+      --border-hairline: rgba(150, 34, 38, 0.16);
+      --ease-out: cubic-bezier(0.19, 1, 0.22, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --space-1: 8px;
+      --space-2: 16px;
+      --space-3: 24px;
+      --space-4: 32px;
+      --space-6: 48px;
+      --space-8: 64px;
+      --space-12: 96px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-padding-top: 6rem;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--brand-deep);
+      overflow-x: hidden;
+      margin: 0;
+    }
+
+    h1, h2, h3, .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    h1, h2 {
+      text-wrap: balance;
+      letter-spacing: -0.025em;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--brand-burgundy);
+      outline-offset: 3px;
+    }
+
+    footer :focus-visible {
+      outline-color: var(--bg-cream);
+    }
+
+    ::selection {
+      background: var(--brand-burgundy);
+      color: white;
+    }
+
+    .font-logo {
+      font-family: 'Pacifico', cursive;
+    }
+
+    /* Set unificado de íconos Lucide: 24px y trazo 1.5px */
+    svg.lucide {
+      width: 24px;
+      height: 24px;
+      stroke-width: 1.5;
+      flex-shrink: 0;
+    }
+
+    /* Barra superior de lectura editorial */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 100%;
+      transform: scaleX(0);
+      transform-origin: left;
+      pointer-events: none;
+      background: linear-gradient(90deg, var(--brand-burgundy), var(--accent-gold));
+      z-index: 9999;
+    }
+
+    /* Bordes anidados (8px frame) */
+    .nested-frame-32 {
+      border-radius: 32px;
+      padding: 8px;
+      border: 1px solid var(--border-hairline);
+      background: var(--surface-white);
+    }
+    .nested-core-24 {
+      border-radius: 24px;
+      overflow: hidden;
+    }
+    .nested-frame-24 {
+      border-radius: 24px;
+      padding: 8px;
+      border: 1px solid var(--border-hairline);
+      background: var(--surface-white);
+    }
+    .nested-core-16 {
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    /* Glow border reactivo */
+    .glow-surface {
+      transition: border-color 240ms var(--ease-out), transform 360ms var(--ease-out), box-shadow 360ms var(--ease-out);
+    }
+    .glow-surface:focus-within {
+      border-color: var(--brand-burgundy);
+    }
+
+    /* Revelado editorial elegante al hacer scroll */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 640ms var(--ease-out), transform 640ms var(--ease-out);
+      transition-delay: var(--reveal-delay, 0ms);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Botón Primario Liquid */
+    .btn-liquid {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 16px 32px;
+      border-radius: 16px;
+      background-color: var(--brand-burgundy);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 15px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 240ms var(--ease-spring), background-color 220ms var(--ease-out), box-shadow 260ms var(--ease-out);
+    }
+    .btn-liquid:active {
+      transform: scale(0.97);
+    }
+    .btn-liquid-wave {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.16) 50%, transparent 80%);
+      transform: translateX(-110%);
+      transition: transform 650ms var(--ease-out);
+      pointer-events: none;
+    }
+
+    /* Escenario Día / Noche con la misma foto y animación de transición de tiempo */
+    .atmosphere-stage {
+      position: relative;
+      overflow: hidden;
+      background: #23110D;
+    }
+    .atmosphere-layer-day,
+    .atmosphere-layer-night {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 750ms cubic-bezier(0.22, 1, 0.36, 1), filter 750ms cubic-bezier(0.22, 1, 0.36, 1), transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, filter, transform;
+    }
+    .atmosphere-layer-day {
+      filter: brightness(1.03) saturate(1.06) contrast(1.02);
+      transform: scale(calc(1 + var(--night-opacity, 0) * 0.035));
+    }
+    .atmosphere-layer-night {
+      opacity: var(--night-opacity, 0);
+      filter: brightness(0.56) contrast(1.18) saturate(1.25) sepia(0.22);
+      transform: scale(calc(1 + var(--night-opacity, 0) * 0.035));
+    }
+    .atmosphere-night-glow {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 68% 48%, rgba(255, 178, 72, 0.34) 0%, rgba(217, 119, 6, 0.14) 36%, rgba(24, 10, 8, 0.62) 100%);
+      mix-blend-mode: multiply;
+      opacity: var(--night-opacity, 0);
+      pointer-events: none;
+      transition: opacity 750ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .atmosphere-oven-ember {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 68% 48%, rgba(255, 196, 92, 0.28), transparent 58%);
+      opacity: var(--night-opacity, 0);
+      pointer-events: none;
+      transition: opacity 750ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes obradorDrift {
+      0%, 100% {
+        transform: scale(calc(1.03 + var(--night-opacity, 0) * 0.03)) translate3d(0%, 0%, 0);
+      }
+      50% {
+        transform: scale(calc(1.05 + var(--night-opacity, 0) * 0.03)) translate3d(-1.2%, -0.8%, 0);
+      }
+    }
+    .atmosphere-stage img {
+      animation: obradorDrift 18s ease-in-out infinite;
+    }
+    .atmosphere-time-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 3px;
+      width: 100%;
+      background: linear-gradient(90deg, #F59E0B, #962226);
+      transform-origin: left;
+      transform: scaleX(var(--night-opacity, 0));
+      transition: transform 750ms cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 20;
+    }
+
+    /* Scrollytelling Sticky 6 Etapas (Ambrosia s1-s6) */
+    .sticky-visual-frame {
+      position: relative;
+      overflow: hidden;
+      background: #23110D;
+    }
+    .stage-media {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 240ms var(--ease-out);
+    }
+    .stage-media.is-current {
+      opacity: 1;
+    }
+    .scroll-chapter {
+      min-height: 54vh;
+      display: flex;
+      align-items: center;
+    }
+    .scroll-chapter.is-current .nested-frame-24 {
+      border-color: var(--brand-burgundy);
+    }
+    @media (max-width: 1023px) {
+      .scroll-chapter {
+        min-height: auto;
+      }
+    }
+
+    /* Anatomía en 4 Capas Apiladas (l0 - l3 estilo Ambrosia) */
+    .layer-deck {
+      position: relative;
+      height: 400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1200px;
+    }
+    .layer-plate {
+      position: absolute;
+      width: 82%;
+      max-width: 380px;
+      height: 220px;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 20px 40px -15px rgba(43, 19, 20, 0.35);
+      transition: transform 240ms var(--ease-out), opacity 180ms var(--ease-out);
+      cursor: pointer;
+    }
+    .layer-plate img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .layer-pill.is-selected {
+      background-color: var(--brand-burgundy);
+      color: #FFFFFF;
+      border-color: var(--brand-burgundy);
+    }
+
+    .vitrine-photo {
+      height: 184px;
+      overflow: hidden;
+      position: relative;
+    }
+    .vitrine-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 220ms var(--ease-out);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .btn-liquid:hover {
+        background-color: #79191d;
+        transform: translateY(-2px);
+        box-shadow: 0 14px 28px -10px rgba(150, 34, 38, 0.42);
+      }
+      .btn-liquid:hover .btn-liquid-wave {
+        transform: translateX(110%);
+      }
+      .glow-surface:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 18px 34px -20px rgba(43, 19, 20, 0.28);
+      }
+      .vitrine-item:hover .vitrine-photo img {
+        transform: scale(1.045);
+      }
+    }
+
+    #cake-disc {
+      transition: background-color 360ms var(--ease-out), border-color 360ms var(--ease-out), transform 420ms var(--ease-spring);
+    }
+    #cake-disc.is-pulsing {
+      transform: scale(1.035);
+    }
+
+    #cart-modal {
+      inset: 0;
+      margin: auto;
+      width: min(calc(100% - 2rem), 28rem);
+      max-height: calc(100dvh - 2rem);
+      overflow-y: auto;
+      color: var(--brand-deep);
+    }
+    #cart-modal::backdrop {
+      background: rgb(43 19 20 / 0.58);
+    }
+    #cart-modal[open] {
+      animation: cart-enter 200ms var(--ease-out);
+    }
+    @keyframes cart-enter {
+      from { opacity: 0; transform: translateY(8px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    body:has(#cart-modal[open]) {
+      overflow: hidden;
+    }
+    #cart-count, #cart-total {
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+      .reveal-item {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Cintillo editorial superior -->
+  <div class="bg-[#962226] text-white text-xs md:text-sm py-2 px-4 text-center font-medium flex items-center justify-center gap-2">
+    <i data-lucide="sparkles"></i>
+    <span>Edición Artesanal: <strong>Panetón Del Valle</strong> y Pastelería de Obrador en Huacho y Andahuasi</span>
+  </div>
+
+  <!-- Header Minimalista Editorial -->
+  <header class="sticky top-0 z-40 bg-[#FAF5EE]/95 backdrop-blur-md border-b border-[#962226]/15">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-full bg-[#962226] flex items-center justify-center text-white border-2 border-white shadow-sm">
+          <span class="font-logo text-sm leading-none">Del Valle</span>
+        </div>
+        <div>
+          <span class="font-editorial text-2xl font-bold text-[#962226] block leading-none">Del Valle</span>
+          <span class="text-[11px] uppercase text-[#2B1314]/70 font-semibold block mt-1">Panadería y Pastelería</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold">
+        <a href="#obrador" class="inline-flex items-center gap-2 hover:text-[#962226] transition">
+          <i data-lucide="wheat"></i>
+          <span>Crónica del Horno</span>
+        </a>
+        <a href="#anatomia" class="inline-flex items-center gap-2 hover:text-[#962226] transition">
+          <i data-lucide="layers"></i>
+          <span>Anatomía en Capas</span>
+        </a>
+        <a href="#personalizador" class="inline-flex items-center gap-2 hover:text-[#962226] transition">
+          <i data-lucide="cake"></i>
+          <span>Torta a Medida</span>
+        </a>
+        <a href="#catalogo" class="inline-flex items-center gap-2 hover:text-[#962226] transition">
+          <i data-lucide="store"></i>
+          <span>Catálogo</span>
+        </a>
+        <a href="#locales" class="inline-flex items-center gap-2 hover:text-[#962226] transition">
+          <i data-lucide="map-pin"></i>
+          <span>Locales</span>
+        </a>
+      </nav>
+
+      <button id="header-cart-btn" type="button" aria-haspopup="dialog" onclick="toggleCart()" class="relative bg-[#962226] text-white px-4 py-2.5 rounded-full text-sm font-semibold hover:opacity-95 transition inline-flex items-center gap-2 shadow-md cursor-pointer">
+        <i data-lucide="shopping-bag"></i>
+        <span>Mi Pedido</span>
+        <span id="cart-count" role="status" class="bg-[#F2E9DC] text-[#2B1314] text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 1. PORTADA EDITORIAL ESTILO AMBROSIA + ATMÓSFERA DÍA/NOCHE CONTINUA -->
+  <section id="hero-section" class="max-w-6xl mx-auto px-4 pt-12 pb-20 md:pt-16 md:pb-28 grid lg:grid-cols-12 gap-12 items-center">
+    <div class="lg:col-span-6 space-y-6">
+      <div class="inline-flex items-center gap-2 bg-red-100/80 text-[#962226] text-xs font-bold uppercase px-3.5 py-1.5 rounded-full">
+        <i data-lucide="map-pin"></i>
+        <span>Huacho • Huaura • Andahuasi</span>
+      </div>
+
+      <h1 class="text-4xl md:text-6xl font-bold leading-[1.06] text-[#2B1314]">
+        Pide hoy tus tortas, panes y <span class="text-[#962226]">Panetón Del Valle</span> recién horneados.
+      </h1>
+
+      <p class="text-base md:text-lg text-[#2B1314]/80 leading-relaxed">
+        Elaborados artesanalmente cada madrugada y cada tarde en nuestro horno de ladrillo. Realiza tu pedido online y recógelo sin espera o recíbelo por delivery.
+      </p>
+
+      <!-- Único CTA Primario + Prueba Social directa al lado -->
+      <div class="flex flex-wrap items-center gap-5 pt-2">
+        <a href="#catalogo" class="btn-liquid shadow-lg shadow-red-900/20">
+          <span class="btn-liquid-label">
+            <i data-lucide="shopping-cart"></i>
+            <span>Comprar Ahora</span>
+          </span>
+          <div class="btn-liquid-wave" aria-hidden="true"></div>
+        </a>
+
+        <!-- Social Proof: Avatar stack + Rating + Review count directamente junto al CTA -->
+        <div class="flex items-center gap-3 bg-white/90 px-4 py-2.5 rounded-2xl border border-[#962226]/15 shadow-sm">
+          <div class="flex -space-x-2.5">
+            <span class="w-8 h-8 rounded-full bg-[#962226] text-white text-[11px] font-bold flex items-center justify-center ring-2 ring-white">MR</span>
+            <span class="w-8 h-8 rounded-full bg-[#C88428] text-white text-[11px] font-bold flex items-center justify-center ring-2 ring-white">LC</span>
+            <span class="w-8 h-8 rounded-full bg-[#2B1314] text-white text-[11px] font-bold flex items-center justify-center ring-2 ring-white">JP</span>
+            <span class="w-8 h-8 rounded-full bg-[#7A181C] text-white text-[11px] font-bold flex items-center justify-center ring-2 ring-white">AV</span>
+          </div>
+          <div class="leading-tight">
+            <div class="flex items-center gap-1 text-xs font-extrabold text-[#2B1314]">
+              <i data-lucide="star" class="w-4 h-4 fill-[#C88428] text-[#C88428]"></i>
+              <span>4.9 / 5</span>
+              <span class="text-[#2B1314]/60 font-semibold">(+220 reseñas)</span>
+            </div>
+            <p class="text-[11px] text-[#2B1314]/70 font-medium">Clientes en Huacho y Andahuasi</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 pt-1 text-xs font-bold text-[#2B1314]/80">
+        <a href="https://www.facebook.com/share/1QP9h77or4/?mibextid=wwXIfr" target="_blank" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#962226] underline underline-offset-4 hover:opacity-80 transition mr-2">
+          <i data-lucide="external-link"></i>
+          <span>Facebook Oficial</span>
+        </a>
+        <span class="inline-flex items-center gap-2 bg-white px-3.5 py-2 rounded-full border border-[#962226]/15">
+          <i data-lucide="smartphone"></i>
+          <span>Yape / Plin</span>
+        </span>
+        <span class="inline-flex items-center gap-2 bg-white px-3.5 py-2 rounded-full border border-[#962226]/15">
+          <i data-lucide="banknote"></i>
+          <span>Efectivo</span>
+        </span>
+        <span class="inline-flex items-center gap-2 bg-white px-3.5 py-2 rounded-full border border-[#962226]/15">
+          <i data-lucide="bike"></i>
+          <span>Recojo / Delivery</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- Escenario Día / Noche con la misma foto y animación de paso del tiempo -->
+    <div class="lg:col-span-6">
+      <div class="nested-frame-32 glow-surface">
+        <div id="hero-atmosphere-stage" class="atmosphere-stage aspect-[4/3] nested-core-24" style="--night-opacity: 0;">
+          <img
+            class="atmosphere-layer-day"
+            src="https://images.pexels.com/photos/1775043/pexels-photo-1775043.jpeg?auto=compress&cs=tinysrgb&w=1000"
+            alt="Maestro panadero de Del Valle sacando panes del horno de día"
+            onerror="this.src='https://placehold.co/900x675/962226/FFFFFF?text=Obrador+Del+Valle'"
+          />
+          <img
+            class="atmosphere-layer-night"
+            src="https://images.pexels.com/photos/1775043/pexels-photo-1775043.jpeg?auto=compress&cs=tinysrgb&w=1000"
+            alt="Maestro panadero de Del Valle sacando panes y panetones del horno de ladrillo de noche"
+            onerror="this.src='https://placehold.co/900x675/2B1314/FFFFFF?text=Horno+Nocturno+Del+Valle'"
+          />
+          <div class="atmosphere-night-glow"></div>
+          <div class="atmosphere-oven-ember"></div>
+          <div class="atmosphere-time-bar" aria-hidden="true"></div>
+
+          <!-- Switch manual Día / Noche -->
+          <div class="absolute top-4 right-4 z-10 flex items-center gap-1 bg-white/95 backdrop-blur-md p-1.5 rounded-full border border-[#962226]/15 shadow-sm">
+            <button type="button" id="btn-day" onclick="setAtmosphere('day')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-[#962226] text-white transition cursor-pointer">
+              <i data-lucide="sun"></i>
+              <span>Día</span>
+            </button>
+            <button type="button" id="btn-night" onclick="setAtmosphere('night')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-[#2B1314] hover:bg-black/5 transition cursor-pointer">
+              <i data-lucide="moon"></i>
+              <span>Noche</span>
+            </button>
+          </div>
+
+          <div class="absolute bottom-4 left-4 right-4 z-10 flex items-center justify-between gap-3 bg-white/95 backdrop-blur-md px-4 py-3 rounded-2xl border border-[#962226]/15">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-[#962226] text-white flex items-center justify-center shrink-0">
+                <i id="atmosphere-clock-icon" data-lucide="sun"></i>
+              </div>
+              <div>
+                <p id="atmosphere-title" class="font-bold text-xs text-[#962226]">Tanda Matinal • 06:30 AM</p>
+                <p id="atmosphere-sub" class="text-[11px] text-[#2B1314]/75">06:30 AM → 06:30 PM • Transición continua del obrador</p>
+              </div>
+            </div>
+            <span id="atmosphere-clock-badge" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-[#FAF5EE] text-[#2B1314] border border-[#962226]/15 tabular-nums">06:30</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. CRÓNICA DE 6 ETAPAS STICKY (s1 - s6 ESTILO AMBROSIA) -->
+  <section id="obrador" class="bg-[#F2E9DC] border-y border-[#962226]/15 py-20 md:py-28 px-4">
+    <div class="max-w-6xl mx-auto">
+      <div class="max-w-2xl mb-14 reveal-item">
+        <span class="text-[#962226] font-bold text-xs uppercase">Scrollytelling del obrador</span>
+        <h2 class="text-4xl md:text-6xl font-bold mt-2 leading-tight">Seis actos de artesanía antes de llegar a tu mesa</h2>
+        <p class="text-base text-[#2B1314]/75 mt-3">
+          Desliza paso a paso para acompañar cada etapa de elaboración en nuestras cocinas de Huacho y Andahuasi.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-10 items-start">
+        <!-- Marco Sticky Visual a la izquierda (s1..s6) -->
+        <div class="lg:col-span-6 lg:sticky lg:top-24">
+          <div class="nested-frame-32 glow-surface">
+            <div id="sticky-stage-box" class="sticky-visual-frame nested-core-24 aspect-[4/3]">
+              <div class="absolute top-4 left-4 z-20 bg-white/95 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-[#962226]/15 text-xs font-extrabold text-[#962226]" id="sticky-stage-pill">
+                01 / 06 • Materia Prima
+              </div>
+              <div class="absolute bottom-4 left-4 right-4 z-20 bg-white/95 backdrop-blur-md p-4 rounded-2xl border border-[#962226]/15 flex items-center justify-between gap-3">
+                <div>
+                  <h3 id="sticky-stage-heading" class="font-editorial text-2xl font-bold text-[#2B1314]">Selección de Harinas y Frutas</h3>
+                  <p id="sticky-stage-caption" class="text-xs text-[#2B1314]/75 mt-0.5">Ingredientes nobles elegidos cada madrugada.</p>
+                </div>
+                <div class="w-10 h-10 rounded-full bg-[#FAF5EE] text-[#962226] flex items-center justify-center border border-[#962226]/15">
+                  <i data-lucide="wheat"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Capítulos narrativos activados al hacer scroll -->
+        <div id="scroll-chapters-container" class="lg:col-span-6 space-y-6">
+          <!-- Renderizado por JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. ANATOMÍA INTERACTIVA EN 4 CAPAS (l0 - l3) + INGREDIENTES ORBITALES -->
+  <section id="anatomia" class="max-w-6xl mx-auto px-4 py-20 md:py-28">
+    <div class="text-center max-w-2xl mx-auto mb-14 reveal-item">
+      <span class="text-[#962226] font-bold text-xs uppercase">Arquitectura del sabor</span>
+      <h2 class="text-4xl md:text-6xl font-bold mt-2 leading-tight">Anatomía de nuestra Pastelería & Panetón</h2>
+      <p class="text-base text-[#2B1314]/75 mt-3">
+        Selecciona cada estrato para inspeccionar cómo ensamblamos nuestras tortas y panetones capa por capa.
+      </p>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-10 items-center">
+      <!-- Pila interactiva 3D en capas l0..l3 -->
+      <div class="lg:col-span-6">
+        <div class="nested-frame-32 bg-[#F2E9DC] p-4">
+          <div class="layer-deck" id="layer-deck">
+            <!-- 4 placas superpuestas renderizadas por JS -->
+          </div>
+          <div class="flex flex-wrap justify-center gap-2 pt-2 pb-4 px-2">
+            <button type="button" onclick="selectLayer(0)" id="layer-btn-0" class="layer-pill is-selected inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold border border-[#962226]/20 transition cursor-pointer">
+              <span>01 • Base</span>
+            </button>
+            <button type="button" onclick="selectLayer(1)" id="layer-btn-1" class="layer-pill bg-white text-[#2B1314] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold border border-[#962226]/20 hover:bg-[#962226]/5 transition cursor-pointer">
+              <span>02 • Relleno</span>
+            </button>
+            <button type="button" onclick="selectLayer(2)" id="layer-btn-2" class="layer-pill bg-white text-[#2B1314] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold border border-[#962226]/20 hover:bg-[#962226]/5 transition cursor-pointer">
+              <span>03 • Cubierta</span>
+            </button>
+            <button type="button" onclick="selectLayer(3)" id="layer-btn-3" class="layer-pill bg-white text-[#2B1314] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold border border-[#962226]/20 hover:bg-[#962226]/5 transition cursor-pointer">
+              <span>04 • Acabado</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ficha técnica de la capa activa + Despensa de ingredientes -->
+      <div class="lg:col-span-6 space-y-6">
+        <div class="nested-frame-32 glow-surface">
+          <div class="nested-core-24 bg-white p-6 md:p-8 space-y-4">
+            <span id="layer-badge" class="inline-block bg-[#962226] text-white text-xs font-bold px-3 py-1 rounded-full">Capa 01 • Cimiento</span>
+            <h3 id="layer-title" class="text-3xl md:text-4xl font-bold text-[#2B1314]">Bizcocho Esponjoso de Vainilla & Cacao</h3>
+            <p id="layer-desc" class="text-sm md:text-base text-[#2B1314]/80 leading-relaxed">
+              Batido aireado que conserva la humedad natural sin perder firmeza al cortar cada porción en celebraciones familiares.
+            </p>
+            <div class="pt-4 border-t border-[#962226]/15 flex items-center justify-between text-xs font-bold text-[#962226]">
+              <span id="layer-temp">Horneado controlado: 175 °C</span>
+              <a href="#personalizador" class="inline-flex items-center gap-1 underline underline-offset-4">
+                <span>Configurar torta</span>
+                <i data-lucide="arrow-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Despensa de ingredientes estilo Ambrosia -->
+        <div>
+          <p class="text-xs font-bold uppercase text-[#2B1314]/65 mb-3">Despensa del Obrador Del Valle</p>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs font-bold">
+            <div class="bg-[#FAF5EE] p-3 rounded-2xl border border-[#962226]/15 flex items-center gap-2.5">
+              <i data-lucide="milk" class="text-[#962226]"></i>
+              <span>Leche Fresca</span>
+            </div>
+            <div class="bg-[#FAF5EE] p-3 rounded-2xl border border-[#962226]/15 flex items-center gap-2.5">
+              <i data-lucide="wheat" class="text-[#962226]"></i>
+              <span>Harina Selecta</span>
+            </div>
+            <div class="bg-[#FAF5EE] p-3 rounded-2xl border border-[#962226]/15 flex items-center gap-2.5">
+              <i data-lucide="cherry" class="text-[#962226]"></i>
+              <span>Frutas & Pasas</span>
+            </div>
+            <div class="bg-[#FAF5EE] p-3 rounded-2xl border border-[#962226]/15 flex items-center gap-2.5">
+              <i data-lucide="flame" class="text-[#962226]"></i>
+              <span>Mantequilla Pura</span>
+            </div>
+            <div class="bg-[#FAF5EE] p-3 rounded-2xl border border-[#962226]/15 flex items-center gap-2.5">
+              <i data-lucide="droplets" class="text-[#962226]"></i>
+              <span>Manjar Blanco</span>
+            </div>
+            <div class="bg-[#FAF5EE] p-3 rounded-2xl border border-[#962226]/15 flex items-center gap-2.5">
+              <i data-lucide="sparkles" class="text-[#962226]"></i>
+              <span>Cacao Fino</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. DISEÑADOR DE TORTA A MEDIDA -->
+  <section id="personalizador" class="max-w-6xl mx-auto px-4 py-12">
+    <div class="nested-frame-32 glow-surface reveal-item">
+      <div class="nested-core-24 bg-white p-6 md:p-10 grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div>
+            <span class="text-[#962226] font-bold text-xs uppercase">Pedidos personalizados</span>
+            <h2 class="text-3xl md:text-5xl font-bold mt-1">Diseña tu Torta de Celebración</h2>
+            <p class="text-sm text-[#2B1314]/75 mt-1">Elige tamaño, sabor y dedicatoria para añadirla directamente a tu pedido.</p>
+          </div>
+
+          <div class="space-y-4">
+            <div>
+              <label class="block text-xs font-bold uppercase text-[#2B1314]/70 mb-2">1. Porciones</label>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" onclick="setCakeSize(12)" id="cake-size-12" class="py-2.5 px-3 rounded-xl text-xs font-bold bg-[#962226] text-white cursor-pointer transition">12 porciones</button>
+                <button type="button" onclick="setCakeSize(20)" id="cake-size-20" class="py-2.5 px-3 rounded-xl text-xs font-bold bg-[#FAF5EE] text-[#2B1314] border border-[#962226]/20 cursor-pointer transition">20 porciones</button>
+                <button type="button" onclick="setCakeSize(30)" id="cake-size-30" class="py-2.5 px-3 rounded-xl text-xs font-bold bg-[#FAF5EE] text-[#2B1314] border border-[#962226]/20 cursor-pointer transition">30 porciones</button>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase text-[#2B1314]/70 mb-2">2. Sabor</label>
+              <div class="grid sm:grid-cols-2 gap-2">
+                <button type="button" onclick="setCakeFlavor('Tres Leches Tradicional', '#FFF7ED', '#D97706')" id="cake-flav-0" class="cake-flav-btn py-2.5 px-3 rounded-xl text-xs font-bold bg-[#962226] text-white text-left cursor-pointer transition">Tres Leches Tradicional</button>
+                <button type="button" onclick="setCakeFlavor('Crema y Durazno', '#FEF3C7', '#EA580C')" id="cake-flav-1" class="cake-flav-btn py-2.5 px-3 rounded-xl text-xs font-bold bg-[#FAF5EE] text-[#2B1314] border border-[#962226]/20 text-left cursor-pointer transition">Crema y Durazno</button>
+                <button type="button" onclick="setCakeFlavor('Red Velvet', '#FFE4E6', '#962226')" id="cake-flav-2" class="cake-flav-btn py-2.5 px-3 rounded-xl text-xs font-bold bg-[#FAF5EE] text-[#2B1314] border border-[#962226]/20 text-left cursor-pointer transition">Red Velvet</button>
+                <button type="button" onclick="setCakeFlavor('Selva Negra', '#F5F5F4', '#2B1314')" id="cake-flav-3" class="cake-flav-btn py-2.5 px-3 rounded-xl text-xs font-bold bg-[#FAF5EE] text-[#2B1314] border border-[#962226]/20 text-left cursor-pointer transition">Selva Negra</button>
+              </div>
+            </div>
+
+            <div>
+              <label for="cake-note-input" class="block text-xs font-bold uppercase text-[#2B1314]/70 mb-2">3. Dedicatoria (Opcional)</label>
+              <input id="cake-note-input" type="text" maxlength="34" oninput="updateCakePreview()" placeholder="Ej: Feliz Cumpleaños Mamá" class="w-full bg-[#FAF5EE] border border-[#962226]/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#962226]" />
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-[#962226]/15 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="text-xs text-[#2B1314]/65 block">Precio estimado</span>
+              <span id="cake-price-display" class="text-2xl font-extrabold text-[#962226]">S/ 45.00</span>
+            </div>
+            <!-- Único CTA Primario del bloque -->
+            <button type="button" onclick="addCustomCake()" class="btn-liquid">
+              <span class="btn-liquid-label">
+                <i data-lucide="plus-circle"></i>
+                <span>Agregar Torta al Pedido</span>
+              </span>
+              <div class="btn-liquid-wave" aria-hidden="true"></div>
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="bg-[#FAF5EE] rounded-3xl p-8 border border-[#962226]/15 flex flex-col items-center justify-center text-center space-y-4">
+            <div id="cake-disc" class="w-52 h-52 rounded-full border-4 border-[#962226] shadow-xl flex flex-col items-center justify-center p-4 transition-colors duration-200" style="background-color: #FFF7ED;">
+              <span id="cake-badge-size" class="text-[11px] font-extrabold uppercase px-3 py-1 rounded-full bg-white text-[#962226] border border-[#962226]/15">12 porciones</span>
+              <p id="cake-badge-flavor" class="font-editorial text-xl font-bold text-[#2B1314] mt-2 leading-tight">Tres Leches Tradicional</p>
+              <p id="cake-badge-note" class="font-logo text-sm text-[#962226] mt-2 max-w-[150px] truncate">Del Valle</p>
+            </div>
+            <p class="text-xs text-[#2B1314]/70 max-w-xs">Incluye caja de presentación Del Valle y tarjeta personalizada.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. VITRINA ESTRELLA DEL VALLE -->
+  <section id="vitrina" class="max-w-6xl mx-auto px-4 py-12">
+    <div class="nested-frame-32 glow-surface reveal-item">
+      <div class="nested-core-24 bg-white p-6 md:p-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="text-[#962226] font-bold text-xs uppercase">Exhibición del día</span>
+            <h2 class="text-3xl md:text-5xl font-bold mt-1">Vitrina Estrella Del Valle</h2>
+            <p class="text-sm text-[#2B1314]/75 mt-1">Favoritos recién horneados listos para llevar en Huacho y Andahuasi.</p>
+          </div>
+          <a href="#catalogo" class="inline-flex items-center gap-2 text-sm font-bold text-[#962226] underline underline-offset-4 hover:opacity-80 transition">
+            <span>Ver catálogo completo</span>
+            <i data-lucide="arrow-right"></i>
+          </a>
+        </div>
+
+        <div id="vitrine-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Renderizado por JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. CAMPAÑA PANETÓN DEL VALLE -->
+  <section id="paneton" class="max-w-6xl mx-auto px-4 py-8">
+    <div class="nested-frame-32 glow-surface bg-[#7A181C] reveal-item">
+      <div class="bg-[#962226] nested-core-24 p-8 md:p-12 text-white grid md:grid-cols-2 gap-8 items-center">
+        <div class="space-y-4">
+          <span class="inline-flex items-center gap-2 bg-[#C88428] text-white text-xs font-bold uppercase px-3 py-1 rounded-full">
+            <i data-lucide="gift"></i>
+            <span>Edición Especial Navidad</span>
+          </span>
+          <h2 class="text-4xl md:text-5xl font-bold leading-tight">
+            Panetón Del Valle: El sabor de la tradición
+          </h2>
+          <p class="text-white/85 text-sm md:text-base leading-relaxed">
+            Esponjoso, aromático y generoso en frutas confitadas y pasas seleccionadas. El protagonista de la mesa navideña en Huacho y Andahuasi.
+          </p>
+          <div class="pt-2 flex flex-wrap items-center gap-5">
+            <!-- Único CTA Primario del bloque -->
+            <button type="button" onclick="addToCart(1)" class="inline-flex items-center gap-2 bg-white text-[#962226] px-6 py-3.5 rounded-xl font-bold hover:bg-amber-50 transition shadow-md cursor-pointer">
+              <i data-lucide="plus-circle"></i>
+              <span>Agregar Panetón al Pedido (S/ 22.00)</span>
+            </button>
+            <a href="https://wa.me/51999999999?text=Hola%20Del%20Valle,%20quiero%20cotizar%20Panetones%20al%20por%20mayor" target="_blank" class="inline-flex items-center gap-2 text-sm font-bold text-amber-200 hover:text-white underline underline-offset-4 transition">
+              <span>Cotizar por mayor (empresas)</span>
+              <i data-lucide="external-link"></i>
+            </a>
+          </div>
+        </div>
+        <div class="nested-frame-24 bg-white/10">
+          <img src="https://images.pexels.com/photos/4110256/pexels-photo-4110256.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Panetón artesanal Del Valle con frutas y pasas" onerror="this.src='https://placehold.co/800x500/962226/FFFFFF?text=Paneton+Del+Valle'" class="nested-core-16 h-64 w-full object-cover" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. CATÁLOGO COMPLETO Y COMBOS -->
+  <section id="catalogo" class="max-w-6xl mx-auto px-4 py-16">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4 reveal-item">
+      <div>
+        <span class="text-[#962226] font-bold text-xs uppercase">Hecho cada día</span>
+        <h2 class="text-4xl md:text-5xl font-bold mt-1">Nuestras Especialidades & Combos</h2>
+        <p class="text-[#2B1314]/75 mt-1">Selecciona tus productos y envía tu pedido listo por WhatsApp.</p>
+      </div>
+      <div class="flex gap-2 flex-wrap">
+        <button type="button" onclick="filterProducts('todos', this)" class="filter-btn bg-[#2B1314] text-white px-4 py-2 rounded-full text-sm font-semibold cursor-pointer transition">Todos</button>
+        <button type="button" onclick="filterProducts('tortas', this)" class="filter-btn bg-transparent text-[#2B1314] px-4 py-2 rounded-full text-sm font-semibold border border-[#962226]/20 hover:bg-[#962226]/5 cursor-pointer transition">Tortas y Postres</button>
+        <button type="button" onclick="filterProducts('combos', this)" class="filter-btn bg-transparent text-[#2B1314] px-4 py-2 rounded-full text-sm font-semibold border border-[#962226]/20 hover:bg-[#962226]/5 cursor-pointer transition">Combos Familiares</button>
+        <button type="button" onclick="filterProducts('panes', this)" class="filter-btn bg-transparent text-[#2B1314] px-4 py-2 rounded-full text-sm font-semibold border border-[#962226]/20 hover:bg-[#962226]/5 cursor-pointer transition">Panadería</button>
+      </div>
+    </div>
+
+    <div id="product-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Renderizado por JS -->
+    </div>
+  </section>
+
+  <!-- Toast discreto de confirmación -->
+  <div id="cart-toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-[#2B1314] text-white px-4 py-2.5 rounded-full text-xs font-semibold shadow-lg flex items-center gap-2 opacity-0 pointer-events-none transition-opacity duration-200">
+    <i data-lucide="check-circle-2"></i>
+    <span id="cart-toast-text">Agregado a tu pedido</span>
+  </div>
+
+  <!-- 8. SEDES HUACHO Y ANDAHUASI -->
+  <section id="locales" class="bg-white border-y border-[#962226]/10 py-16 px-4">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal-item">
+        <h2 class="text-4xl md:text-5xl font-bold">Nuestros Locales</h2>
+        <p class="text-[#2B1314]/75 mt-2">Horno caliente todos los días en Huacho y Andahuasi.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="nested-frame-32 glow-surface reveal-item">
+          <div class="nested-core-24 p-8 space-y-4 bg-[#FAF5EE]">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <span class="bg-[#962226] text-white text-xs font-bold px-3 py-1 rounded-full">Sede Principal</span>
+              <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">
+                <i data-lucide="check-circle-2"></i>
+                <span>Abierto Ahora • Horno Caliente</span>
+              </span>
+            </div>
+            <h3 class="text-3xl font-bold">Huacho, Huaura - Perú</h3>
+            <p class="text-sm text-[#2B1314]/75">Panadería diaria, vitrina de tortas enteras, porciones frescas y pedidos personalizados.</p>
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+              <p class="inline-flex items-center gap-2 text-sm font-semibold">
+                <i data-lucide="clock"></i>
+                <span>6:30 AM – 9:00 PM</span>
+              </p>
+              <a href="https://www.google.com/maps/search/?api=1&query=Huacho+Huaura+Peru" target="_blank" class="inline-flex items-center gap-1.5 text-sm font-bold text-[#962226] underline underline-offset-4 hover:opacity-80 transition">
+                <i data-lucide="map-pin"></i>
+                <span>Cómo llegar en Maps</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="nested-frame-32 glow-surface reveal-item" style="--reveal-delay: 110ms;">
+          <div class="nested-core-24 p-8 space-y-4 bg-[#FAF5EE]">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <span class="bg-[#C88428] text-white text-xs font-bold px-3 py-1 rounded-full">Nueva Sede</span>
+              <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">
+                <i data-lucide="check-circle-2"></i>
+                <span>Abierto Ahora • Horno Caliente</span>
+              </span>
+            </div>
+            <h3 class="text-3xl font-bold">Andahuasi - Sayán</h3>
+            <p class="text-sm text-[#2B1314]/75">¡Ya estamos en Andahuasi! Encuentra nuestros panes frescos, tortas y el clásico Panetón Del Valle.</p>
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+              <p class="inline-flex items-center gap-2 text-sm font-semibold">
+                <i data-lucide="clock"></i>
+                <span>6:30 AM – 9:00 PM</span>
+              </p>
+              <a href="https://www.google.com/maps/search/?api=1&query=Andahuasi+Sayan+Peru" target="_blank" class="inline-flex items-center gap-1.5 text-sm font-bold text-[#962226] underline underline-offset-4 hover:opacity-80 transition">
+                <i data-lucide="map-pin"></i>
+                <span>Cómo llegar en Maps</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-[#2B1314] text-[#FAF5EE] py-12 px-4">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-[#962226] flex items-center justify-center text-white font-logo text-xs border border-white/30">
+          Del Valle
+        </div>
+        <div>
+          <p class="font-bold">Panadería y Pastelería Del Valle</p>
+          <p class="text-xs text-[#FAF5EE]/65">Huacho • Huaura • Andahuasi, Perú</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-4 text-sm">
+        <a href="https://www.facebook.com/share/1QP9h77or4/?mibextid=wwXIfr" target="_blank" class="inline-flex items-center gap-1.5 hover:text-amber-300 transition">
+          <i data-lucide="external-link"></i>
+          <span>Facebook Oficial</span>
+        </a>
+        <span>•</span>
+        <button type="button" onclick="toggleCart()" class="inline-flex items-center gap-1.5 hover:text-amber-300 transition cursor-pointer">
+          <i data-lucide="shopping-bag"></i>
+          <span>Mi Pedido</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Carrito WhatsApp -->
+  <dialog id="cart-modal" aria-labelledby="cart-title" class="bg-[#FAF5EE] rounded-3xl p-4 sm:p-6 space-y-4 shadow-2xl border border-[#962226]/15">
+    <div class="flex justify-between items-center border-b border-[#962226]/15 pb-3">
+      <h2 id="cart-title" class="text-xl font-bold text-[#962226] inline-flex items-center gap-2">
+        <i data-lucide="shopping-bag"></i>
+        <span>Tu Pedido Del Valle</span>
+      </h2>
+      <button type="button" onclick="toggleCart()" autofocus aria-label="Cerrar pedido" class="min-h-11 min-w-11 inline-grid place-items-center text-[#2B1314]/60 hover:text-[#962226] cursor-pointer">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+
+    <div id="cart-items" class="space-y-3 max-h-60 overflow-y-auto text-sm">
+      <p class="text-[#2B1314]/60">Aún no has agregado productos.</p>
+    </div>
+
+    <div class="grid grid-cols-2 gap-2 pt-2 border-t border-[#962226]/15 text-xs">
+      <div>
+        <label for="cart-branch" class="block font-bold text-[#2B1314]/70 mb-1">Sede</label>
+        <select id="cart-branch" class="w-full bg-white border border-[#962226]/20 rounded-xl px-3 py-2 font-semibold">
+          <option value="Huacho">Sede Huacho</option>
+          <option value="Andahuasi">Sede Andahuasi</option>
+        </select>
+      </div>
+      <div>
+        <label for="cart-delivery" class="block font-bold text-[#2B1314]/70 mb-1">Entrega</label>
+        <select id="cart-delivery" class="w-full bg-white border border-[#962226]/20 rounded-xl px-3 py-2 font-semibold">
+          <option value="Recojo en tienda">Recojo en tienda</option>
+          <option value="Delivery">Delivery</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="border-t border-[#962226]/15 pt-3 flex justify-between font-bold text-base">
+      <span>Total referencial:</span>
+      <span id="cart-total" class="text-[#962226]">S/ 0.00</span>
+    </div>
+
+    <button type="button" id="cart-send" onclick="sendWhatsAppOrder()" disabled class="disabled:opacity-50 disabled:cursor-not-allowed w-full bg-[#962226] text-white py-3.5 rounded-xl font-semibold hover:opacity-95 transition shadow-md inline-flex items-center justify-center gap-2 cursor-pointer">
+      <i data-lucide="send"></i>
+      <span>Enviar Pedido por WhatsApp</span>
+    </button>
+  </dialog>
+
+  <script>
+    const obradorSteps = [
+      {
+        num: '01',
+        title: 'Selección de Harinas y Frutas',
+        caption: 'Ingredientes nobles elegidos cada madrugada.',
+        desc: 'Elegimos harinas de fuerza, mantequilla pura y frutas maceradas para garantizar aroma y textura en cada horneada.',
+        img: 'https://images.pexels.com/photos/6287295/pexels-photo-6287295.jpeg?auto=compress&cs=tinysrgb&w=900'
+      },
+      {
+        num: '02',
+        title: 'Amasado Lento y Reposo',
+        caption: 'Fermentación natural que aporta suavidad.',
+        desc: 'Respetamos los tiempos naturales de fermentación para lograr una miga suave, aireada y de fácil digestión.',
+        img: 'https://images.pexels.com/photos/209206/pexels-photo-209206.jpeg?auto=compress&cs=tinysrgb&w=900'
+      },
+      {
+        num: '03',
+        title: 'Laminado Artesanal de Hojaldres',
+        caption: 'Pliegues finos de mantequilla pura.',
+        desc: 'Pliegues cuidados que dan origen a nuestros croissants dorados y bocaditos crocantes recién horneados.',
+        img: 'https://images.pexels.com/photos/1775043/pexels-photo-1775043.jpeg?auto=compress&cs=tinysrgb&w=900'
+      },
+      {
+        num: '04',
+        title: 'Horneado en Tandas Continuas',
+        caption: 'Bandejas calientes mañana y tarde.',
+        desc: 'Sacamos tandas frescas tanto en la mañana como en la tarde para nuestros locales de Huacho y Andahuasi.',
+        img: 'https://images.pexels.com/photos/1070946/pexels-photo-1070946.jpeg?auto=compress&cs=tinysrgb&w=900'
+      },
+      {
+        num: '05',
+        title: 'Relleno y Cremado de Pastelería',
+        caption: 'Chantilly batida al día y frutas en almíbar.',
+        desc: 'Humedecemos cada bizcochuelo al punto exacto y cubrimos con crema chantilly batida al día.',
+        img: 'https://images.pexels.com/photos/1126359/pexels-photo-1126359.jpeg?auto=compress&cs=tinysrgb&w=900'
+      },
+      {
+        num: '06',
+        title: 'Acabado Final y Empaque Del Valle',
+        caption: 'Decoración manual lista para celebrar.',
+        desc: 'Terminación artesanal con duraznos, cerezas o virutas de cacao, listo para llevar a tu mesa.',
+        img: 'https://images.pexels.com/photos/291528/pexels-photo-291528.jpeg?auto=compress&cs=tinysrgb&w=900'
+      }
+    ];
+
+    const layersData = [
+      {
+        badge: 'Capa 01 • Cimiento',
+        title: 'Bizcocho Esponjoso de Vainilla & Cacao',
+        desc: 'Batido aireado que conserva la humedad natural sin perder firmeza al cortar cada porción en celebraciones familiares.',
+        temp: 'Horneado controlado: 175 °C',
+        img: 'https://images.pexels.com/photos/209206/pexels-photo-209206.jpeg?auto=compress&cs=tinysrgb&w=700'
+      },
+      {
+        badge: 'Capa 02 • Corazón',
+        title: 'Relleno Cremoso de Durazno y Manjar',
+        desc: 'Capas generosas de crema pastelera, trozos de durazno en almíbar y manjar blanco tradicional.',
+        temp: 'Balance dulce artesanal',
+        img: 'https://images.pexels.com/photos/2144112/pexels-photo-2144112.jpeg?auto=compress&cs=tinysrgb&w=700'
+      },
+      {
+        badge: 'Capa 03 • Cobertura',
+        title: 'Chantilly Batida y Glaseado Brillo',
+        desc: 'Cobertura sedosa trabajada con boquilla clásica para lograr rosetones uniformes y textura ligera.',
+        temp: 'Conservación en frío: 4 °C',
+        img: 'https://images.pexels.com/photos/1126359/pexels-photo-1126359.jpeg?auto=compress&cs=tinysrgb&w=700'
+      },
+      {
+        badge: 'Capa 04 • Sello Del Valle',
+        title: 'Frutas Frescas, Cacao y Dedicatoria',
+        desc: 'Terminación personalizada a mano con cerezas, rulos de cacao y mensaje especial para tu evento.',
+        temp: 'Listo para entregar o recoger',
+        img: 'https://images.pexels.com/photos/291528/pexels-photo-291528.jpeg?auto=compress&cs=tinysrgb&w=700'
+      }
+    ];
+
+    const vitrineItems = [
+      { id: 1, name: 'Panetón Del Valle', price: 22.00, servings: '900g • Receta tradicional', tag: 'Temporada', note: 'Miga esponjosa con frutas confitadas y pasas.', img: 'https://images.pexels.com/photos/4110256/pexels-photo-4110256.jpeg?auto=compress&cs=tinysrgb&w=600' },
+      { id: 3, name: 'Torta Crema & Durazno', price: 45.00, servings: '16 a 20 porciones', tag: 'Clásica', note: 'Rosetones de crema fresca y glaseado de durazno.', img: 'https://images.pexels.com/photos/1126359/pexels-photo-1126359.jpeg?auto=compress&cs=tinysrgb&w=600' },
+      { id: 4, name: 'Porción Red Velvet', price: 8.50, servings: '1 porción individual', tag: 'Favorito', note: 'Bizcocho aterciopelado con crema suave y cereza.', img: 'https://images.pexels.com/photos/2144112/pexels-photo-2144112.jpeg?auto=compress&cs=tinysrgb&w=600' },
+      { id: 5, name: 'Pack Panes del Día', price: 4.00, servings: '10 unidades surtidas', tag: 'Horno Caliente', note: 'Pan francés y ciabatta recién salidos del horno.', img: 'https://images.pexels.com/photos/209206/pexels-photo-209206.jpeg?auto=compress&cs=tinysrgb&w=600' }
+    ];
+
+    const products = [
+      { id: 1, name: 'Panetón Del Valle (Bolsa / Caja)', category: 'navidad', price: 22.00, desc: 'El sabor de la tradición navideña, esponjoso y con frutas seleccionadas.', img: 'https://images.pexels.com/photos/4110256/pexels-photo-4110256.jpeg?auto=compress&cs=tinysrgb&w=600' },
+      { id: 2, name: 'Torta Selva Negra y Durazno', category: 'tortas', price: 48.00, desc: 'Bizcochuelo húmedo de cacao con crema chantilly y durazno en almíbar.', img: 'https://images.pexels.com/photos/291528/pexels-photo-291528.jpeg?auto=compress&cs=tinysrgb&w=600' },
+      { id: 3, name: 'Torta Crema & Durazno Clásica', category: 'tortas', price: 45.00, desc: 'Decorada con rosetones de crema suave, hilo de cacao y jalea de durazno.', img: 'https://images.pexels.com/photos/1126359/pexels-photo-1126359.jpeg?auto=compress&cs=tinysrgb&w=600' },
+      { id: 4, name: 'Porción Torta Red Velvet', category: 'tortas', price: 8.50, desc: 'Bizcocho aterciopelado rojo con crema suave y cereza fresca.', img: 'https://images.pexels.com/photos/2144112/pexels-photo-2144112.jpeg?auto=compress&cs=tinysrgb&w=600' },
+      { id: 5, name: 'Pack Panes Frescos del Día (x10)', category: 'panes', price: 4.00, desc: 'Pan francés, ciabatta y panes tradicionales recién salidos del horno.', img: 'https://images.pexels.com/photos/209206/pexels-photo-209206.jpeg?auto=compress&cs=tinysrgb&w=600' },
+      { id: 6, name: 'Combo Desayuno Familiar', category: 'combos', price: 18.00, desc: '10 panes surtidos + 4 croissants de mantequilla recién horneados.', img: 'https://images.pexels.com/photos/1775043/pexels-photo-1775043.jpeg?auto=compress&cs=tinysrgb&w=600' }
+    ];
+
+    let cart = [];
+    let selectedCakeSize = 12;
+    let selectedCakeFlavor = 'Tres Leches Tradicional';
+    let manualAtmosphere = false;
+    let activeLayerIndex = 0;
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function updateTimeReadout(ratio) {
+      const clamped = Math.min(Math.max(ratio, 0), 1);
+      // Interpola entre 06:30 AM (390 min) y 06:30 PM (1110 min)
+      const totalMinutes = Math.round(390 + clamped * (1110 - 390));
+      const hours24 = Math.floor(totalMinutes / 60);
+      const mins = totalMinutes % 60;
+      const period = hours24 >= 12 ? 'PM' : 'AM';
+      const hours12 = hours24 % 12 === 0 ? 12 : hours24 % 12;
+      const formatted12 = `${String(hours12).padStart(2, '0')}:${String(mins).padStart(2, '0')} ${period}`;
+      const formatted24 = `${String(hours24).padStart(2, '0')}:${String(mins).padStart(2, '0')}`;
+
+      const title = document.getElementById('atmosphere-title');
+      const sub = document.getElementById('atmosphere-sub');
+      const badge = document.getElementById('atmosphere-clock-badge');
+      const btnDay = document.getElementById('btn-day');
+      const btnNight = document.getElementById('btn-night');
+
+      if (title) {
+        title.textContent = clamped > 0.5
+          ? `Tanda Vespertina • ${formatted12}`
+          : `Tanda Matinal • ${formatted12}`;
+      }
+      if (sub) {
+        sub.textContent = clamped > 0.5
+          ? 'Horno encendido y pan recién salido para la noche'
+          : 'Luz natural en el obrador • Horneado de la mañana';
+      }
+      if (badge) badge.textContent = formatted24;
+
+      if (btnDay && btnNight) {
+        if (clamped > 0.5) {
+          btnNight.classList.add('bg-[#962226]', 'text-white');
+          btnNight.classList.remove('text-[#2B1314]');
+          btnDay.classList.remove('bg-[#962226]', 'text-white');
+          btnDay.classList.add('text-[#2B1314]');
+        } else {
+          btnDay.classList.add('bg-[#962226]', 'text-white');
+          btnDay.classList.remove('text-[#2B1314]');
+          btnNight.classList.remove('bg-[#962226]', 'text-white');
+          btnNight.classList.add('text-[#2B1314]');
+        }
+      }
+    }
+
+    function setAtmosphere(mode, isManual = true) {
+      if (isManual) manualAtmosphere = true;
+      const stage = document.getElementById('hero-atmosphere-stage');
+      if (!stage) return;
+
+      const targetRatio = mode === 'night' ? 1 : 0;
+      stage.style.setProperty('--night-opacity', String(targetRatio));
+      updateTimeReadout(targetRatio);
+    }
+
+    function initStickyObrador() {
+      const visualBox = document.getElementById('sticky-stage-box');
+      const chaptersContainer = document.getElementById('scroll-chapters-container');
+      if (!visualBox || !chaptersContainer) return;
+
+      const imgsHtml = obradorSteps.map((step, i) => `
+        <img
+          id="stage-media-${i}"
+          src="${step.img}"
+          alt="${step.title}"
+          onerror="this.src='https://placehold.co/900x675/962226/FFFFFF?text=Etapa+${step.num}'"
+          class="stage-media ${i === 0 ? 'is-current' : ''}"
+        />
+      `).join('');
+      visualBox.insertAdjacentHTML('afterbegin', imgsHtml);
+
+      chaptersContainer.innerHTML = obradorSteps.map((step, i) => `
+        <article data-step-index="${i}" class="scroll-chapter ${i === 0 ? 'is-current' : ''}">
+          <div class="nested-frame-24 w-full glow-surface">
+            <div class="nested-core-16 bg-white p-6 md:p-8 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold uppercase text-[#962226]">Acto ${step.num} / 06</span>
+                <span class="font-editorial text-2xl font-bold text-[#C88428]">${step.num}</span>
+              </div>
+              <h3 class="text-2xl md:text-3xl font-bold text-[#2B1314]">${step.title}</h3>
+              <p class="text-sm md:text-base text-[#2B1314]/80 leading-relaxed">${step.desc}</p>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      const chapterEls = chaptersContainer.querySelectorAll('.scroll-chapter');
+      const stepObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const idx = Number(entry.target.dataset.stepIndex);
+            activateObradorStep(idx);
+          }
+        });
+      }, { rootMargin: '-32% 0px -38% 0px', threshold: 0.15 });
+
+      chapterEls.forEach(ch => stepObserver.observe(ch));
+    }
+
+    function activateObradorStep(idx) {
+      const step = obradorSteps[idx];
+      if (!step) return;
+      document.querySelectorAll('.scroll-chapter').forEach((el, i) => {
+        el.classList.toggle('is-current', i === idx);
+      });
+      document.querySelectorAll('.stage-media').forEach((img, i) => {
+        img.classList.toggle('is-current', i === idx);
+      });
+      const pill = document.getElementById('sticky-stage-pill');
+      const heading = document.getElementById('sticky-stage-heading');
+      const caption = document.getElementById('sticky-stage-caption');
+      if (pill) pill.textContent = `${step.num} / 06 • Etapa Artesanal`;
+      if (heading) heading.textContent = step.title;
+      if (caption) caption.textContent = step.caption;
+    }
+
+    function renderLayerDeck() {
+      const deck = document.getElementById('layer-deck');
+      if (!deck) return;
+      deck.innerHTML = layersData.map((layer, idx) => `
+        <button type="button" onclick="selectLayer(${idx})" id="layer-plate-${idx}" class="layer-plate" aria-pressed="${idx === 0}">
+          <img src="${layer.img}" alt="${layer.title}" onerror="this.src='https://placehold.co/600x400/962226/FFFFFF?text=Capa+0${idx + 1}'" />
+          <div class="absolute bottom-3 left-3 bg-white/95 px-3 py-1 rounded-full text-[11px] font-extrabold text-[#962226]">
+            ${layer.badge}
+          </div>
+        </button>
+      `).join('');
+      positionLayerPlates(0);
+    }
+
+    function positionLayerPlates(selectedIdx) {
+      activeLayerIndex = selectedIdx;
+      layersData.forEach((_, idx) => {
+        const plate = document.getElementById(`layer-plate-${idx}`);
+        if (!plate) return;
+        plate.setAttribute('aria-pressed', String(idx === selectedIdx));
+        const diff = idx - selectedIdx;
+        if (diff === 0) {
+          plate.style.transform = 'translateY(0px) scale(1) rotateX(0deg)';
+          plate.style.zIndex = '30';
+          plate.style.opacity = '1';
+          plate.style.filter = 'none';
+        } else if (diff < 0) {
+          plate.style.transform = `translateY(${diff * 46}px) scale(${1 + diff * 0.06}) rotateX(12deg)`;
+          plate.style.zIndex = `${20 + diff}`;
+          plate.style.opacity = '0.68';
+          plate.style.filter = 'brightness(0.9)';
+        } else {
+          plate.style.transform = `translateY(${diff * 46}px) scale(${1 - diff * 0.06}) rotateX(-12deg)`;
+          plate.style.zIndex = `${20 - diff}`;
+          plate.style.opacity = '0.68';
+          plate.style.filter = 'brightness(0.9)';
+        }
+      });
+    }
+
+    function selectLayer(idx) {
+      const data = layersData[idx];
+      if (!data) return;
+      positionLayerPlates(idx);
+      document.querySelectorAll('.layer-pill').forEach((btn, i) => {
+        btn.classList.toggle('is-selected', i === idx);
+        if (i !== idx) {
+          btn.classList.add('bg-white', 'text-[#2B1314]');
+        } else {
+          btn.classList.remove('bg-white', 'text-[#2B1314]');
+        }
+      });
+      document.getElementById('layer-badge').textContent = data.badge;
+      document.getElementById('layer-title').textContent = data.title;
+      document.getElementById('layer-desc').textContent = data.desc;
+      document.getElementById('layer-temp').textContent = data.temp;
+    }
+
+    function setCakeSize(size) {
+      selectedCakeSize = size;
+      [12, 20, 30].forEach(s => {
+        const btn = document.getElementById(`cake-size-${s}`);
+        if (!btn) return;
+        if (s === size) {
+          btn.className = 'py-2.5 px-3 rounded-xl text-xs font-bold bg-[#962226] text-white cursor-pointer transition';
+        } else {
+          btn.className = 'py-2.5 px-3 rounded-xl text-xs font-bold bg-[#FAF5EE] text-[#2B1314] border border-[#962226]/20 cursor-pointer transition';
+        }
+      });
+      updateCakePreview();
+    }
+
+    function setCakeFlavor(flavor, bgHex, borderHex) {
+      selectedCakeFlavor = flavor;
+      const flavors = ['Tres Leches Tradicional', 'Crema y Durazno', 'Red Velvet', 'Selva Negra'];
+      flavors.forEach((f, i) => {
+        const btn = document.getElementById(`cake-flav-${i}`);
+        if (!btn) return;
+        if (f === flavor) {
+          btn.className = 'cake-flav-btn py-2.5 px-3 rounded-xl text-xs font-bold bg-[#962226] text-white text-left cursor-pointer transition';
+        } else {
+          btn.className = 'cake-flav-btn py-2.5 px-3 rounded-xl text-xs font-bold bg-[#FAF5EE] text-[#2B1314] border border-[#962226]/20 text-left cursor-pointer transition';
+        }
+      });
+      const disc = document.getElementById('cake-disc');
+      if (disc) {
+        disc.style.backgroundColor = bgHex;
+        disc.style.borderColor = borderHex;
+      }
+      updateCakePreview();
+    }
+
+    function getCakePrice() {
+      let base = 45;
+      if (selectedCakeSize === 20) base = 65;
+      if (selectedCakeSize === 30) base = 85;
+      if (selectedCakeFlavor === 'Red Velvet' || selectedCakeFlavor === 'Selva Negra') base += 5;
+      return base;
+    }
+
+    function updateCakePreview() {
+      const price = getCakePrice();
+      const note = document.getElementById('cake-note-input').value.trim();
+      document.getElementById('cake-price-display').textContent = `S/ ${price.toFixed(2)}`;
+      document.getElementById('cake-badge-size').textContent = `${selectedCakeSize} porciones`;
+      document.getElementById('cake-badge-flavor').textContent = selectedCakeFlavor;
+      document.getElementById('cake-badge-note').textContent = note || 'Del Valle';
+
+      const disc = document.getElementById('cake-disc');
+      if (disc && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        disc.classList.remove('is-pulsing');
+        void disc.offsetWidth;
+        disc.classList.add('is-pulsing');
+      }
+    }
+
+    function addCustomCake() {
+      const price = getCakePrice();
+      const note = document.getElementById('cake-note-input').value.trim();
+      const customItem = {
+        id: Date.now(),
+        name: `Torta ${selectedCakeFlavor} (${selectedCakeSize}p)${note ? ` — "${note}"` : ''}`,
+        price: price,
+        img: 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=400&q=80'
+      };
+      cart.push({ ...customItem, qty: 1 });
+      updateCartUI();
+      showToast(`Torta ${selectedCakeFlavor} agregada al pedido`);
+    }
+
+    let toastTimer = null;
+    function showToast(text) {
+      const toast = document.getElementById('cart-toast');
+      const label = document.getElementById('cart-toast-text');
+      if (!toast || !label) return;
+      label.textContent = text;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2200);
+    }
+
+    function renderVitrine() {
+      const grid = document.getElementById('vitrine-grid');
+      if (!grid) return;
+      grid.innerHTML = vitrineItems.map((item, idx) => `
+        <div class="nested-frame-24 bg-white reveal-item" style="--reveal-delay: ${idx * 70}ms;">
+          <article class="glow-surface vitrine-item nested-core-16 bg-white flex flex-col h-full">
+            <div class="vitrine-photo">
+              <img src="${item.img}" alt="${item.name}" onerror="this.src='https://placehold.co/600x400/962226/FFFFFF?text=Del+Valle'" />
+              <span class="absolute top-3 left-3 bg-[#FAF5EE]/95 text-[#962226] text-[11px] font-bold px-3 py-1 rounded-full border border-[#962226]/15">${item.tag}</span>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between gap-2">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="font-bold text-lg leading-snug">${item.name}</h3>
+                <span class="font-extrabold text-[#962226] whitespace-nowrap">S/ ${item.price.toFixed(2)}</span>
+              </div>
+              <p class="text-xs font-semibold text-[#2B1314]/60">${item.servings}</p>
+              <p class="text-xs text-[#2B1314]/75 leading-relaxed mb-2">${item.note}</p>
+              <button type="button" onclick="addToCart(${item.id})" class="w-full inline-flex items-center justify-center gap-2 bg-transparent hover:bg-[#962226]/5 text-[#962226] border border-[#962226]/30 font-bold py-2.5 rounded-xl text-xs transition cursor-pointer">
+                <i data-lucide="plus"></i>
+                <span>Llevar a Mi Pedido</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      `).join('');
+      refreshIcons();
+    }
+
+    function renderProducts(filter = 'todos') {
+      const grid = document.getElementById('product-grid');
+      if (!grid) return;
+      const filtered = filter === 'todos' ? products : products.filter(p => p.category === filter);
+      grid.innerHTML = filtered.map((p, idx) => `
+        <div class="nested-frame-24 bg-white reveal-item" style="--reveal-delay: ${idx * 65}ms;">
+          <div class="glow-surface nested-core-16 bg-white flex flex-col h-full">
+            <img src="${p.img}" alt="${p.name}" onerror="this.src='https://placehold.co/600x400/962226/FFFFFF?text=Del+Valle'" class="h-48 w-full object-cover" />
+            <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+              <div>
+                <div class="flex justify-between items-start gap-2">
+                  <h3 class="font-bold text-xl leading-snug">${p.name}</h3>
+                  <span class="font-bold text-[#962226] whitespace-nowrap">S/ ${p.price.toFixed(2)}</span>
+                </div>
+                <p class="text-xs text-[#2B1314]/75 mt-1.5 leading-relaxed">${p.desc}</p>
+              </div>
+              <button type="button" onclick="addToCart(${p.id})" class="w-full inline-flex items-center justify-center gap-2 bg-[#FAF5EE] hover:bg-[#962226] hover:text-white text-[#962226] font-semibold py-2.5 rounded-xl text-sm transition border border-[#962226]/20 cursor-pointer">
+                <i data-lucide="plus"></i>
+                <span>Agregar al pedido</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+      refreshIcons();
+    }
+
+    function filterProducts(cat, btnEl) {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.remove('bg-[#2B1314]', 'text-white');
+        btn.classList.add('bg-transparent', 'text-[#2B1314]');
+      });
+      if (btnEl) {
+        btnEl.classList.remove('bg-transparent', 'text-[#2B1314]');
+        btnEl.classList.add('bg-[#2B1314]', 'text-white');
+      }
+      renderProducts(cat);
+    }
+
+    function addToCart(id) {
+      const item = products.find(p => p.id === id);
+      if (!item) return;
+
+      const existing = cart.find(entry => entry.id === id);
+      if (existing) existing.qty++;
+      else cart.push({ ...item, qty: 1 });
+      updateCartUI();
+      showToast(`${item.name} agregado`);
+    }
+
+    function updateCartUI() {
+      const count = cart.reduce((acc, item) => acc + item.qty, 0);
+      document.getElementById('cart-count').textContent = count;
+      document.getElementById('cart-send').disabled = count === 0;
+      const itemsContainer = document.getElementById('cart-items');
+      if (cart.length === 0) {
+        itemsContainer.innerHTML = '<p class="text-[#2B1314]/60">Aún no has agregado productos.</p>';
+        document.getElementById('cart-total').innerText = 'S/ 0.00';
+        return;
+      }
+      let total = 0;
+      itemsContainer.innerHTML = cart.map(item => {
+        total += item.price * item.qty;
+        return `
+          <div class="flex justify-between items-center bg-white p-3 rounded-xl border border-[#962226]/10">
+            <div>
+              <p class="font-semibold">${item.name}</p>
+              <p class="text-xs text-[#2B1314]/60">S/ ${item.price.toFixed(2)} c/u</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="changeQty(${item.id}, -1)" data-id="${item.id}" data-delta="-1" aria-label="Quitar una unidad de ${item.name}" class="w-11 h-11 rounded-full bg-[#FAF5EE] font-bold text-[#962226] cursor-pointer">-</button>
+              <span class="font-bold">${item.qty}</span>
+              <button type="button" onclick="changeQty(${item.id}, 1)" data-id="${item.id}" data-delta="1" aria-label="Agregar una unidad de ${item.name}" class="w-11 h-11 rounded-full bg-[#FAF5EE] font-bold text-[#962226] cursor-pointer">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('cart-total').innerText = `S/ ${total.toFixed(2)}`;
+    }
+
+    function changeQty(id, delta) {
+      const idx = cart.findIndex(c => c.id === id);
+      if (idx > -1) {
+        const restoreFocus = document.activeElement && document.activeElement.dataset.id === String(id);
+        cart[idx].qty += delta;
+        if (cart[idx].qty <= 0) cart.splice(idx, 1);
+        updateCartUI();
+        if (restoreFocus) {
+          const modal = document.getElementById('cart-modal');
+          const control = modal.querySelector(`[data-id="${id}"][data-delta="${delta}"]`)
+            || modal.querySelector('[data-delta], [autofocus]');
+          if (control) control.focus();
+        }
+      }
+    }
+
+    function toggleCart() {
+      const modal = document.getElementById('cart-modal');
+      if (modal.open) modal.close();
+      else modal.showModal();
+    }
+
+    function sendWhatsAppOrder() {
+      if (cart.length === 0) return;
+      const branch = document.getElementById('cart-branch').value;
+      const delivery = document.getElementById('cart-delivery').value;
+      let msg = `Hola *Panadería y Pastelería Del Valle* (${branch}), me gustaría hacer el siguiente pedido (${delivery}):%0A%0A`;
+      let total = 0;
+      cart.forEach(i => {
+        msg += `• ${i.qty}x ${i.name} (S/ ${(i.price * i.qty).toFixed(2)})%0A`;
+        total += i.price * i.qty;
+      });
+      msg += `%0A*Total estimado: S/ ${total.toFixed(2)}*`;
+      window.open(`https://wa.me/51999999999?text=${msg}`, '_blank');
+    }
+
+    function initScrollBehaviors() {
+      const progress = document.getElementById('scroll-progress');
+      const stage = document.getElementById('hero-atmosphere-stage');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      const revealEls = document.querySelectorAll('.reveal-item');
+      if (reducedMotion.matches || !('IntersectionObserver' in window)) {
+        revealEls.forEach(el => el.classList.add('is-visible'));
+      } else {
+        const revealObserver = new IntersectionObserver((entries, obs) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+        revealEls.forEach(el => revealObserver.observe(el));
+      }
+
+      window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        if (progress && docHeight > 0) {
+          progress.style.transform = `scaleX(${Math.min(scrollTop / docHeight, 1)})`;
+        }
+        if (!manualAtmosphere && stage && !reducedMotion.matches) {
+          const ratio = Math.min(Math.max((scrollTop - 60) / 360, 0), 1);
+          stage.style.setProperty('--night-opacity', ratio.toFixed(2));
+          updateTimeReadout(ratio);
+        }
+      }, { passive: true });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initStickyObrador();
+      renderLayerDeck();
+      renderVitrine();
+      renderProducts();
+      updateCakePreview();
+      initScrollBehaviors();
+      refreshIcons();
+
+      const modal = document.getElementById('cart-modal');
+      if (modal) {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) modal.close();
+        });
+      }
+    });
+  </script>
+</body>
+</html>
